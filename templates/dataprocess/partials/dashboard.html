@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="d-flex align-items-stretch h-100">
+    <!-- 사이드 네비게이션 -->
+    <nav id="sidebar" class="col-3  bg-light sidebar" style="min-height:100vh;">
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'dataprocess:dashboard' %}">대시보드 개요</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dataprocess:statistics' %}">통계 분석</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dataprocess:charts' %}">차트 시각화</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dataprocess:map' %}">지도 시각화</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dataprocess:wordcloud' %}">워드 클라우드</a>
+        </li>
+      </ul>
+    </nav>
+    <!--// 사이드 네비게이션 -->
+
+    <!-- 메인 콘텐츠 -->
+    <main class="col px-md-4">
+      <div class="container-fluid">
+        {% block main_content %}
+          {% include './dashboard_content.html' %}
+          <!-- 기본 대시보드 내용 -->
+        {% endblock %}
+      </div>
+    </main>
+    <!--// 메인 콘텐츠 -->
+  </div>
+{% endblock %}
